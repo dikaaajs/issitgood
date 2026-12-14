@@ -1,0 +1,45 @@
+{
+  "name": "issitgood",
+  "version": "0.1.0",
+  "description": "A design consistency and accessibility linter for React projects.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "issitgood": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/cli/index.ts --format esm --target node20 --out-dir dist --clean --banner.js '#!/usr/bin/env node'",
+    "dev": "tsx src/cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "react",
+    "accessibility",
+    "linter",
+    "ui",
+    "design-system",
+    "nextjs"
+  ],
+  "dependencies": {
+    "commander": "^13.1.0",
+    "fast-glob": "^3.3.3",
+    "picocolors": "^1.1.1",
+    "typescript": "^5.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.19.4",
+    "tsup": "^8.5.0",
+    "vitest": "^3.2.4"
+  }
+}
