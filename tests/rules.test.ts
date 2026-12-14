@@ -24,6 +24,22 @@ describe("initial JSX rules", () => {
     expect(analyze('<input aria-label="Email" />')).toHaveLength(0);
   });
 
+  it("reports an icon-only button without a name", () => {
+    expect(analyze("<button><Icon /></button>").map((item) => item.ruleId)).toContain("IG003");
+  });
+
+  it("does not report a button with text", () => {
+    expect(analyze("<button>Save</button>")).toHaveLength(0);
+  });
+
+  it("reports an empty link", () => {
+    expect(analyze('<a href="/docs"></a>').map((item) => item.ruleId)).toContain("IG004");
+  });
+
+  it("reports positive tabIndex", () => {
+    expect(analyze('<div tabIndex="2" />').map((item) => item.ruleId)).toContain("IG005");
+  });
+
   it("reports autoFocus usage", () => {
     expect(analyze("<input autoFocus />").map((item) => item.ruleId)).toContain("IG007");
   });
