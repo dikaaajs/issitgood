@@ -26,9 +26,12 @@ npx issitgood scan . --json
 | --- | --- | --- |
 | IG001 | Error | Image missing alt text |
 | IG002 | Error | Input missing an obvious accessible label |
+| IG003 | Error | Button missing an accessible name |
+| IG004 | Error | Link missing an accessible name |
+| IG005 | Warning | Positive tabIndex |
 | IG007 | Warning | autoFocus usage |
 
-Some valid patterns may not be understood by static analysis. For example, a label may be provided by a wrapping component or a custom component may expose its own accessible name. Review findings in context.
+Static analysis cannot understand every custom component pattern. An input with an ID may have a label elsewhere, and a custom icon component may provide its own accessible name. Review findings in context.
 
 ## Development
 
